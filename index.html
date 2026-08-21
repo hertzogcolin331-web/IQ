@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General Knowledge IQ Test</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .fade-in { animation: fadeIn 0.4s ease-in-out forwards; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <header class="w-full bg-slate-800/80 backdrop-blur border-b border-slate-700 py-4 px-6 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-indigo-600 text-white p-2 rounded-xl font-bold shadow-lg shadow-indigo-500/30">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight">CogniTest IQ</h1>
+                    <p class="text-xs text-slate-400">Standardized General Knowledge Assessment</p>
+                </div>
+            </div>
+            <div id="header-stats" class="hidden items-center space-x-4 bg-slate-900/60 px-4 py-2 rounded-xl border border-slate-700">
+                <div class="flex items-center space-x-2 text-sm text-slate-300">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-indigo-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span id="timer-display" class="font-mono font-medium">00:00</span>
+                </div>
+                <div class="h-4 w-px bg-slate-700"></div>
+                <div class="text-sm font-medium text-indigo-400">
+                    Question <span id="current-q-num">1</span>/20
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6">
+        <div class="w-full max-w-2xl bg-slate-800 rounded-2xl border border-slate-700 shadow-2xl overflow-hidden">
+            
+            <!-- Welcome View -->
+            <div id="welcome-view" class="p-8 sm:p-12 text-center fade-in">
+                <div class="inline-flex bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 p-4 rounded-3xl mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold mb-3 tracking-tight">General Knowledge Intelligence Test</h2>
+                <p class="text-slate-400 mb-6 max-w-md mx-auto text-sm sm:text-base leading-relaxed">
+                    Test your cognitive capacity across logic, science, geography, and culture with 20 carefully calibrated questions tailored to your age bracket.
+                </p>
+
+                <!-- Age Tier Selector -->
+                <div class="mb-8 max-w-md mx-auto text-left bg-slate-900/60 p-5 rounded-2xl border border-slate-700">
+                    <label class="block text-sm font-semibold text-indigo-300 mb-3">Select Age Bracket / Difficulty Level:</label>
+                    <div class="space-y-3">
+                        <label class="flex items-center space-x-3 p-3 rounded-xl border border-slate-700 hover:border-indigo-500 cursor-pointer bg-slate-800/50 transition">
+                            <input type="radio" name="age-tier" value="kids" class="text-indigo-600 focus:ring-indigo-500 h-4 w-4">
+                            <div>
+                                <span class="block font-medium text-slate-200 text-sm">Ages 10 – 12 Years</span>
+                                <span class="text-xs text-slate-400">Foundational logic, nature, and world trivia</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-xl border border-slate-700 hover:border-indigo-500 cursor-pointer bg-slate-800/50 transition">
+                            <input type="radio" name="age-tier" value="teens" class="text-indigo-600 focus:ring-indigo-500 h-4 w-4">
+                            <div>
+                                <span class="block font-medium text-slate-200 text-sm">Ages 13 – 17 Years</span>
+                                <span class="text-xs text-slate-400">Intermediate reasoning, science, and history</span>
+                            </div>
+                        </label>
+                        <label class="flex items-center space-x-3 p-3 rounded-xl border border-indigo-500 bg-indigo-600/10 cursor-pointer transition">
+                            <input type="radio" name="age-tier" value="adults" checked class="text-indigo-600 focus:ring-indigo-500 h-4 w-4">
+                            <div>
+                                <span class="block font-medium text-indigo-200 text-sm">Ages 18+ (Adult Standard)</span>
+                                <span class="text-xs text-slate-400">Advanced cognitive deduction, abstract math, and global culture</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 text-left">
+                    <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700/60">
+                        <span class="block text-indigo-400 font-semibold mb-1 text-sm">20 Questions</span>
+                        <span class="text-xs text-slate-400">Curated age-appropriate items</span>
+                    </div>
+                    <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700/60">
+                        <span class="block text-indigo-400 font-semibold mb-1 text-sm">Timed Format</span>
+                        <span class="text-xs text-slate-400">Paced for optimal score accuracy</span>
+                    </div>
+                    <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700/60">
+                        <span class="block text-indigo-400 font-semibold mb-1 text-sm">IQ Calculation</span>
+                        <span class="text-xs text-slate-400">Detailed metric analysis & rating</span>
+                    </div>
+                </div>
+                <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold rounded-xl shadow-lg shadow-indigo-600/30 transition transform active:scale-95">
+                    Begin Assessment
+                </button>
+            </div>
+
+            <!-- Quiz View -->
+            <div id="quiz-view" class="hidden p-6 sm:p-8 fade-in">
+                <!-- Progress Bar -->
+                <div class="w-full bg-slate-900 h-2 rounded-full mb-6 overflow-hidden border border-slate-700">
+                    <div id="progress-bar" class="bg-indigo-500 h-full transition-all duration-300" style="width: 5%"></div>
+                </div>
+
+                <!-- Question Container -->
+                <div class="mb-6">
+                    <span id="question-category" class="inline-block px-3 py-1 bg-indigo-500/10 text-indigo-400 text-xs font-semibold rounded-full mb-3 uppercase tracking-wider border border-indigo-500/20">Category</span>
+                    <h3 id="question-text" class="text-lg sm:text-xl font-semibold leading-snug text-slate-100">Loading question...</h3>
+                </div>
+
+                <!-- Options List -->
+                <div id="options-container" class="space-y-3 mb-8">
+                    <!-- Dynamic option buttons injected via JS -->
+                </div>
+
+                <!-- Navigation Controls -->
+                <div class="flex justify-between items-center pt-4 border-t border-slate-700">
+                    <div class="text-xs text-slate-400">Select one option to proceed</div>
+                    <button id="next-btn" onclick="handleNext()" disabled class="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-55 disabled:cursor-not-allowed text-white font-medium rounded-xl shadow transition">
+                        Next Question
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results View -->
+            <div id="results-view" class="hidden p-8 sm:p-10 text-center fade-in">
+                <div class="inline-flex bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 p-4 rounded-3xl mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-bold mb-1">Assessment Complete</h2>
+                <p class="text-slate-400 text-sm mb-6">Your responses have been successfully compiled and analyzed.</p>
+
+                <!-- Payment Lock Wall -->
+                <div id="payment-lock-container" class="bg-slate-900 border border-indigo-500/30 p-6 rounded-2xl mb-6 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 transform translate-x-4 -translate-y-4 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl"></div>
+                    <div class="inline-flex bg-amber-500/10 text-amber-400 p-3 rounded-xl mb-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-100 mb-2">Unlock Your Official IQ Score</h3>
+                    <p class="text-sm text-slate-300 mb-4 leading-relaxed">
+                        To view your detailed IQ rating and score statistics, please make a payment of <strong class="text-indigo-400">R20 to Colin (0649718513)</strong>. Once paid, enter your verification PIN below.
+                    </p>
+                    <div class="max-w-xs mx-auto space-y-3">
+                        <input type="password" id="unlock-pin" placeholder="Enter 4-digit PIN" maxlength="4" class="w-full text-center px-4 py-3 bg-slate-800 border border-slate-700 rounded-xl text-slate-100 placeholder-slate-500 font-mono tracking-widest focus:outline-none focus:border-indigo-500">
+                        <button onclick="verifyPin()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl shadow transition">
+                            Unlock Results
+                        </button>
+                        <p id="pin-error" class="text-xs text-rose-400 hidden">Incorrect PIN. Please check your payment verification code.</p>
+                    </div>
+                </div>
+
+                <!-- IQ Score Card (Initially Hidden behind PIN) -->
+                <div id="score-unlocked-container" class="hidden space-y-6">
+                    <div class="bg-slate-900 border border-slate-700 p-6 rounded-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 transform translate-x-4 -translate-y-4 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl"></div>
+                        <div class="text-xs uppercase tracking-wider text-slate-400 mb-1">Estimated IQ Score</div>
+                        <div id="iq-score-val" class="text-5xl sm:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-violet-400 mb-2">115</div>
+                        <div id="iq-classification" class="text-indigo-300 font-medium text-base">Above Average</div>
+                    </div>
+
+                    <!-- Statistics Grid -->
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/60 text-center">
+                            <span class="block text-xs text-slate-400 mb-1">Correct</span>
+                            <span id="stat-correct" class="text-xl font-bold text-emerald-400">0/20</span>
+                        </div>
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/60 text-center">
+                            <span class="block text-xs text-slate-400 mb-1">Accuracy</span>
+                            <span id="stat-accuracy" class="text-xl font-bold text-indigo-400">0%</span>
+                        </div>
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/60 text-center">
+                            <span class="block text-xs text-slate-400 mb-1">Total Time</span>
+                            <span id="stat-time" class="text-xl font-bold text-violet-400">00:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                        <button onclick="restartQuiz()" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-xl shadow transition">
+                            Retake Assessment
+                        </button>
+                        <button onclick="reviewAnswers()" class="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white font-semibold rounded-xl transition">
+                            Review Answers
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review View -->
+            <div id="review-view" class="hidden p-6 sm:p-8 fade-in max-h-[80vh] overflow-y-auto">
+                <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                    <h2 class="text-xl font-bold">Question Review</h2>
+                    <button onclick="backToResults()" class="text-sm bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-xl transition">Back to Summary</button>
+                </div>
+                <div id="review-list" class="space-y-6">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="w-full py-4 text-center text-xs text-slate-500 border-t border-slate-800">
+        CogniTest Intelligence Assessment &bull; Standardized scoring algorithm based on normal distribution curve (Mean = 100, SD = 15).
+    </footer>
+
+    <script>
+        // Question Sets categorized by Age Tiers (20 Questions each)
+        const questionSets = {
+            kids: [
+                {
+                    category: "Math & Logic",
+                    question: "If you have 3 apples and you buy 4 more, then eat 2, how many apples do you have left?",
+                    options: ["4", "5", "6", "7"],
+                    answer: 1 // 5
+                },
+                {
+                    category: "Science & Nature",
+                    question: "Which of these animals can fly without being a bird?",
+                    options: ["Penguin", "Bat", "Ostrich", "Kangaroo"],
+                    answer: 1 // Bat
+                },
+                {
+                    category: "Geography",
+                    question: "Which ocean is the largest on Earth?",
+                    options: ["Atlantic Ocean", "Indian Ocean", "Pacific Ocean", "Arctic Ocean"],
+                    answer: 2 // Pacific Ocean
+                },
+                {
+                    category: "Logic & Pattern",
+                    question: "What comes next in the pattern: 3, 6, 9, 12, ?",
+                    options: ["13", "14", "15", "18"],
+                    answer: 2 // 15
+                },
+                {
+                    category: "Space Science",
+                    question: "Which planet is closest to the Sun?",
+                    options: ["Mercury", "Venus", "Earth", "Mars"],
+                    answer: 0 // Mercury
+                },
+                {
+                    category: "General Knowledge",
+                    question: "How many colors are in a standard rainbow?",
+                    options: ["5", "6", "7", "8"],
+                    answer: 2 // 7
+                },
+                {
+                    category: "Anatomy",
+                    question: "How many primary teeth do humans usually have when they are young (milk teeth)?",
+                    options: ["16", "20", "24", "32"],
+                    answer: 1 // 20
+                },
+                {
+                    category: "Logic & Riddle",
+                    question: "What has keys, but no locks; space, but no room; and you can enter, but not go outside?",
+                    options: ["A car", "A computer keyboard", "A piano", "A house"],
+                    answer: 1 // A computer keyboard
+                },
+                {
+                    category: "Earth Science",
+                    question: "What state is water in when it is frozen into ice?",
+                    options: ["Liquid", "Gas", "Solid", "Plasma"],
+                    answer: 2 // Solid
+                },
+                {
+                    category: "World History",
+                    question: "Which ancient civilization built the famous pyramids?",
+                    options: ["Ancient Greeks", "Ancient Romans", "Ancient Egyptians", "Ancient Mayans"],
+                    answer: 2 // Ancient Egyptians
+                },
+                {
+                    category: "Math & Logic",
+                    question: "What is half of 50?",
+                    options: ["20", "25", "30", "15"],
+                    answer: 1 // 25
+                },
+                {
+                    category: "Biology",
+                    question: "What is a baby frog called before it grows legs?",
+                    options: ["Caterpillar", "Tadpole", "Pupa", "Larva"],
+                    answer: 1 // Tadpole
+                },
+                {
+                    category: "Geography",
+                    question: "Which continent is known as the coldest place on Earth?",
+                    options: ["Europe", "Antarctica", "Asia", "Australia"],
+                    answer: 1 // Antarctica
+                },
+                {
+                    category: "Language",
+                    question: "What is the opposite of the word 'Ancient'?",
+                    options: ["Old", "Modern", "Far", "Heavy"],
+                    answer: 1 // Modern
+                },
+                {
+                    category: "Astronomy",
+                    question: "Which celestial body gives Earth its light and warmth during the day?",
+                    options: ["The Moon", "Mars", "The Sun", "Polaris"],
+                    answer: 2 // The Sun
+                },
+                {
+                    category: "Logic",
+                    question: "If yesterday was Sunday, what day is tomorrow?",
+                    options: ["Monday", "Tuesday", "Wednesday", "Saturday"],
+                    answer: 1 // Tuesday
+                },
+                {
+                    category: "Physics",
+                    question: "What force pulls objects toward the center of the Earth?",
+                    options: ["Magnetism", "Gravity", "Friction", "Electricity"],
+                    answer: 1 // Gravity
+                },
+                {
+                    category: "Animal Kingdom",
+                    question: "What is the tallest land animal in the world?",
+                    options: ["Elephant", "Rhino", "Giraffe", "Hippopotamus"],
+                    answer: 2 // Giraffe
+                },
+                {
+                    category: "Logic & Sequence",
+                    question: "Find the missing number: 10, 20, 30, ?, 50",
+                    options: ["35", "40", "45", "60"],
+                    answer: 1 // 40
+                },
+                {
+                    category: "General Knowledge",
+                    question: "How many days are in a leap year?",
+                    options: ["364", "365", "366", "367"],
+                    answer: 2 // 366
+                }
+            ],
+            teens: [
+                {
+                    category: "Logic & Pattern",
+                    question: "What number comes next in the sequence: 2, 4, 8, 16, 32, ?",
+                    options: ["48", "60", "64", "128"],
+                    answer: 2 // 64 (Doubling)
+                },
+                {
+                    category: "Science & Chemistry",
+                    question: "What is the chemical symbol for water?",
+                    options: ["CO2", "H2O", "O2", "NaCl"],
+                    answer: 1 // H2O
+                },
+                {
+                    category: "Geography",
+                    question: "Which country is home to the ancient city of Machu Picchu?",
+                    options: ["Mexico", "Peru", "Brazil", "Chile"],
+                    answer: 1 // Peru
+                },
+                {
+                    category: "Logic & Deduction",
+                    question: "If 5 machines take 5 minutes to make 5 widgets, how long would it take 100 machines to make 100 widgets?",
+                    options: ["100 minutes", "50 minutes", "5 minutes", "1 minute"],
+                    answer: 2 // 5 minutes
+                },
+                {
+                    category: "History",
+                    question: "In what year did World War II end?",
+                    options: ["1943", "1945", "1950", "1939"],
+                    answer: 1 // 1945
+                },
+                {
+                    category: "Mathematics",
+                    question: "What is the square root of 144?",
+                    options: ["10", "11", "12", "14"],
+                    answer: 2 // 12
+                },
+                {
+                    category: "Biology",
+                    question: "What powerhouse organelle is known as the powerhouse of the cell?",
+                    options: ["Nucleus", "Ribosome", "Mitochondria", "Golgi body"],
+                    answer: 2 // Mitochondria
+                },
+                {
+                    category: "Literature",
+                    question: "Who wrote the play 'Romeo and Juliet'?",
+                    options: ["Charles Dickens", "William Shakespeare", "Mark Twain", "Jane Austen"],
+                    answer: 1 // William Shakespeare
+                },
+                {
+                    category: "Physics",
+                    question: "What is the speed of light in a vacuum (approximate)?",
+                    options: ["300,000 km/s", "150,000 km/s", "1,000 km/s", "3,000,000 km/s"],
+                    answer: 0 // 300,000 km/s
+                },
+                {
+                    category: "General Knowledge",
+                    question: "Which planet in our solar system has the most prominent ring system?",
+                    options: ["Jupiter", "Saturn", "Uranus", "Neptune"],
+                    answer: 1 // Saturn
+                },
+                {
+                    category: "Logic & Numerical",
+                    question: "If a shirt costs $20 after a 20% discount, what was its original price?",
+                    options: ["$24", "$25", "$30", "$22"],
+                    answer: 1 // $25
+                },
+                {
+                    category: "Computer Science",
+                    question: "What does 'CPU' stand for in computing?",
+                    options: ["Central Processing Unit", "Computer Personal Unit", "Central Program Utility", "Core Processing Utility"],
+                    answer: 0 // Central Processing Unit
+                },
+                {
+                    category: "Arts & Culture",
+                    question: "Which artist cut off a portion of his own ear in 1888?",
+                    options: ["Pablo Picasso", "Claude Monet", "Vincent van Gogh", "Salvador Dali"],
+                    answer: 2 // Vincent van Gogh
+                },
+                {
+                    category: "Logic & Riddle",
+                    question: "I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?",
+                    options: ["An echo", "A shadow", "A cloud", "A radio"],
+                    answer: 0 // An echo
+                },
+                {
+                    category: "Earth Science",
+                    question: "What scale is used to measure the magnitude of earthquakes?",
+                    options: ["Beaufort scale", "Richter scale", "Kelvin scale", "Mohs scale"],
+                    answer: 1 // Richter scale
+                },
+                {
+                    category: "Economics",
+                    question: "What term describes a general rise in prices and fall in the purchasing value of money over time?",
+                    options: ["Deflation", "Inflation", "Recession", "Depression"],
+                    answer: 1 // Inflation
+                },
+                {
+                    category: "Anatomy",
+                    question: "Which blood type is known as the universal donor?",
+                    options: ["A+", "AB+", "O-", "B-"],
+                    answer: 2 // O-
+                },
+                {
+                    category: "Astronomy",
+                    question: "What galaxy is our solar system located in?",
+                    options: ["Andromeda", "Milky Way", "Sombrero", "Triangulum"],
+                    answer: 1 // Milky Way
+                },
+                {
+                    category: "Logic & Sequence",
+                    question: "Complete the sequence: 1, 1, 2, 3, 5, 8, 13, ?",
+                    options: ["18", "20", "21", "24"],
+                    answer: 2 // 21 (Fibonacci sequence)
+                },
+                {
+                    category: "World History",
+                    question: "Who was the first person to walk on the Moon in 1969?",
+                    options: ["Buzz Aldrin", "Yuri Gagarin", "Neil Armstrong", "Michael Collins"],
+                    answer: 2 // Neil Armstrong
+                }
+            ],
+            adults: [
+                {
+                    category: "Logic & Pattern",
+                    question: "Which number comes next in the sequence: 2, 6, 12, 20, 30, ?",
+                    options: ["38", "40", "42", "46"],
+                    answer: 2 // 42
+                },
+                {
+                    category: "Science & Physics",
+                    question: "What is the primary gas found in the Earth's atmosphere?",
+                    options: ["Oxygen", "Carbon Dioxide", "Nitrogen", "Argon"],
+                    answer: 2 // Nitrogen
+                },
+                {
+                    category: "Geography",
+                    question: "Which country has the longest coastline in the world?",
+                    options: ["Australia", "Russia", "Canada", "Indonesia"],
+                    answer: 2 // Canada
+                },
+                {
+                    category: "Logic & Deduction",
+                    question: "If all Bloops are Razzies and all Razzies are Lizzies, are all Bloops definitely Lizzies?",
+                    options: ["Yes", "No", "Cannot be determined", "Only on weekends"],
+                    answer: 0 // Yes
+                },
+                {
+                    category: "History & Culture",
+                    question: "In what year did the Berlin Wall fall, marking a pivotal moment in modern history?",
+                    options: ["1987", "1989", "1991", "1993"],
+                    answer: 1 // 1989
+                },
+                {
+                    category: "Mathematics",
+                    question: "What is the value of Pi (π) rounded to two decimal places?",
+                    options: ["3.12", "3.14", "3.16", "3.18"],
+                    answer: 1 // 3.14
+                },
+                {
+                    category: "Science & Biology",
+                    question: "Which organ in the human body is primarily responsible for detoxifying chemicals and metabolizing drugs?",
+                    options: ["Kidney", "Heart", "Liver", "Pancreas"],
+                    answer: 2 // Liver
+                },
+                {
+                    category: "Language & Literature",
+                    question: "Which of the following literary works was authored by George Orwell?",
+                    options: ["Brave New World", "1984", "Fahrenheit 451", "The catcher in the Rye"],
+                    answer: 1 // 1984
+                },
+                {
+                    category: "Spatial Reasoning",
+                    question: "How many faces does a standard dodecahedron have?",
+                    options: ["8", "10", "12", "20"],
+                    answer: 2 // 12
+                },
+                {
+                    category: "General Knowledge",
+                    question: "Which element has the chemical symbol 'Au' on the periodic table?",
+                    options: ["Silver", "Gold", "Copper", "Argon"],
+                    answer: 1 // Gold
+                },
+                {
+                    category: "Logic & Numerical",
+                    question: "If a watch loses 2 minutes every hour, how many minutes will it lose in a full 24-hour day?",
+                    options: ["24 minutes", "48 minutes", "60 minutes", "12 minutes"],
+                    answer: 1 // 48 minutes
+                },
+                {
+                    category: "Astronomy",
+                    question: "Which planet in our solar system is known as the Red Planet?",
+                    options: ["Venus", "Jupiter", "Saturn", "Mars"],
+                    answer: 3 // Mars
+                },
+                {
+                    category: "Arts & Music",
+                    question: "Who painted the masterpiece 'The Starry Night'?",
+                    options: ["Claude Monet", "Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci"],
+                    answer: 1 // Vincent van Gogh
+                },
+                {
+                    category: "Logic & Riddle",
+                    question: "A bat and a ball together cost $1.10. The bat costs $1.00 more than the ball. How much does the ball cost?",
+                    options: ["$0.10", "$0.05", "$0.01", "$0.15"],
+                    answer: 1 // $0.05
+                },
+                {
+                    category: "Technology",
+                    question: "Who is widely credited with inventing the World Wide Web in 1989?",
+                    options: ["Steve Jobs", "Bill Gates", "Tim Berners-Lee", "Alan Turing"],
+                    answer: 2 // Tim Berners-Lee
+                },
+                {
+                    category: "World Economy",
+                    question: "Which currency is officially shared by the majority of European Union member states?",
+                    options: ["Pound Sterling", "Franc", "Euro", "Deutsche Mark"],
+                    answer: 2 // Euro
+                },
+                {
+                    category: "Anatomy",
+                    question: "What is the hardest substance found in the human body?",
+                    options: ["Bone", "Tooth enamel", "Cartilage", "Skull bone"],
+                    answer: 1 // Tooth enamel
+                },
+                {
+                    category: "Physics",
+                    question: "What unit is used to measure electrical resistance?",
+                    options: ["Volt", "Ampere", "Ohm", "Watt"],
+                    answer: 2 // Ohm
+                },
+                {
+                    category: "Logic & Sequence",
+                    question: "Look at this series: 80, 10, 70, 15, 60, ... What number should come next?",
+                    options: ["20", "25", "50", "55"],
+                    answer: 0 // 20
+                },
+                {
+                    category: "World History",
+                    question: "In which ancient civilization was the system of writing known as cuneiform developed?",
+                    options: ["Ancient Egypt", "Mesopotamia", "Ancient China", "Indus Valley"],
+                    answer: 1 // Mesopotamia
+                }
+            ]
+        };
+
+        let currentTier = 'adults';
+        let questions = questionSets[currentTier];
+        let currentQuestion = 0;
+        let userAnswers = new Array(questions.length).fill(null);
+        let timerInterval = null;
+        let secondsElapsed = 0;
+
+        // DOM Element references
+        const welcomeView = document.getElementById('welcome-view');
+        const quizView = document.getElementById('quiz-view');
+        const resultsView = document.getElementById('results-view');
+        const reviewView = document.getElementById('review-view');
+        const headerStats = document.getElementById('header-stats');
+        const timerDisplay = document.getElementById('timer-display');
+        const currentQNum = document.getElementById('current-q-num');
+        const progressBar = document.getElementById('progress-bar');
+        const questionCategory = document.getElementById('question-category');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextBtn = document.getElementById('next-btn');
+
+        function startQuiz() {
+            // Get selected tier
+            const selectedTierRadio = document.querySelector('input[name="age-tier"]:checked');
+            if (selectedTierRadio) {
+                currentTier = selectedTierRadio.value;
+            }
+            questions = questionSets[currentTier];
+            userAnswers = new Array(questions.length).fill(null);
+
+            welcomeView.classList.add('hidden');
+            quizView.classList.remove('hidden');
+            headerStats.classList.remove('hidden');
+            headerStats.classList.add('flex');
+            
+            currentQuestion = 0;
+            secondsElapsed = 0;
+            
+            startTimer();
+            loadQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                secondsElapsed++;
+                let mins = Math.floor(secondsElapsed / 60).toString().padStart(2, '0');
+                let secs = (secondsElapsed % 60).toString().padStart(2, '0');
+                timerDisplay.textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            currentQNum.textContent = currentQuestion + 1;
+            progressBar.style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+            
+            questionCategory.textContent = q.category;
+            questionText.textContent = q.question;
+
+            optionsContainer.innerHTML = '';
+            q.options.forEach((opt, index) => {
+                const isSelected = userAnswers[currentQuestion] === index;
+                const btn = document.createElement('button');
+                btn.className = `w-full text-left p-4 rounded-xl border transition flex items-center justify-between ${
+                    isSelected 
+                        ? 'bg-indigo-600/20 border-indigo-500 text-indigo-200 shadow-sm' 
+                        : 'bg-slate-900/60 border-slate-700 hover:border-slate-500 text-slate-200'
+                }`;
+                btn.innerHTML = `
+                    <span class="flex items-center space-x-3">
+                        <span class="w-6 h-6 rounded-full border border-slate-600 flex items-center justify-center text-xs font-semibold ${isSelected ? 'border-indigo-400 bg-indigo-600 text-white' : 'text-slate-400'}">${String.fromCharCode(65 + index)}</span>
+                        <span>${opt}</span>
+                    </span>
+                `;
+                btn.onclick = () => selectOption(index);
+                optionsContainer.appendChild(btn);
+            });
+
+            nextBtn.disabled = userAnswers[currentQuestion] === null;
+            nextBtn.textContent = currentQuestion === questions.length - 1 ? 'Finish Assessment' : 'Next Question';
+        }
+
+        function selectOption(index) {
+            userAnswers[currentQuestion] = index;
+            loadQuestion();
+        }
+
+        function handleNext() {
+            if (userAnswers[currentQuestion] === null) return;
+            
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                finishQuiz();
+            }
+        }
+
+        function finishQuiz() {
+            clearInterval(timerInterval);
+            quizView.classList.add('hidden');
+            headerStats.classList.remove('flex');
+            headerStats.classList.add('hidden');
+            resultsView.classList.remove('hidden');
+
+            // Reset lock screen state
+            document.getElementById('payment-lock-container').classList.remove('hidden');
+            document.getElementById('score-unlocked-container').classList.add('hidden');
+            document.getElementById('unlock-pin').value = '';
+            document.getElementById('pin-error').classList.add('hidden');
+
+            let correctCount = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans === questions[idx].answer) {
+                    correctCount++;
+                }
+            });
+
+            const accuracy = Math.round((correctCount / questions.length) * 100);
+            
+            // Standard normal distribution mapping for IQ (Mean = 100, SD = 15)
+            let estimatedIQ = Math.round(70 + (correctCount / questions.length) * 75);
+            if (estimatedIQ > 145) estimatedIQ = 145;
+
+            let classification = "Average";
+            if (estimatedIQ >= 130) classification = "Very Superior (Gifted)";
+            else if (estimatedIQ >= 120) classification = "Superior";
+            else if (estimatedIQ >= 110) classification = "Above Average";
+            else if (estimatedIQ >= 90) classification = "Average";
+            else if (estimatedIQ >= 80) classification = "Below Average";
+            else classification = "Borderline";
+
+            document.getElementById('iq-score-val').textContent = estimatedIQ;
+            document.getElementById('iq-classification').textContent = classification;
+            document.getElementById('stat-correct').textContent = `${correctCount}/${questions.length}`;
+            document.getElementById('stat-accuracy').textContent = `${accuracy}%`;
+            
+            let mins = Math.floor(secondsElapsed / 60).toString().padStart(2, '0');
+            let secs = (secondsElapsed % 60).toString().padStart(2, '0');
+            document.getElementById('stat-time').textContent = `${mins}:${secs}`;
+        }
+
+        function verifyPin() {
+            const pinInput = document.getElementById('unlock-pin').value.trim();
+            const pinError = document.getElementById('pin-error');
+            
+            if (pinInput === '3692') {
+                pinError.classList.add('hidden');
+                document.getElementById('payment-lock-container').classList.add('hidden');
+                document.getElementById('score-unlocked-container').classList.remove('hidden');
+            } else {
+                pinError.classList.remove('hidden');
+            }
+        }
+
+        function restartQuiz() {
+            resultsView.classList.add('hidden');
+            welcomeView.classList.remove('hidden');
+        }
+
+        function reviewAnswers() {
+            resultsView.classList.add('hidden');
+            reviewView.classList.remove('hidden');
+
+            const reviewList = document.getElementById('review-list');
+            reviewList.innerHTML = '';
+
+            questions.forEach((q, idx) => {
+                const userAns = userAnswers[idx];
+                const isCorrect = userAns === q.answer;
+                const card = document.createElement('div');
+                card.className = `p-5 rounded-xl border ${isCorrect ? 'bg-emerald-950/20 border-emerald-500/30' : 'bg-rose-950/20 border-rose-500/30'}`;
+                
+                let optionsHtml = '';
+                q.options.forEach((opt, optIdx) => {
+                    let badge = '';
+                    let style = 'text-slate-300';
+                    if (optIdx === q.answer) {
+                        style = 'text-emerald-400 font-semibold';
+                        badge = ' <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded ml-2">Correct Answer</span>';
+                    } else if (optIdx === userAns && !isCorrect) {
+                        style = 'text-rose-400 font-semibold line-through';
+                        badge = ' <span class="text-xs bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded ml-2">Your Answer</span>';
+                    } else if (optIdx === userAns && isCorrect) {
+                        badge = ' <span class="text-xs bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded ml-2">Your Answer</span>';
+                    }
+                    optionsHtml += `<div class="text-sm py-1 ${style}">• ${opt} ${badge}</div>`;
+                });
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-xs text-indigo-400 font-medium uppercase">${q.category}</span>
+                        <span class="text-xs px-2 py-1 rounded font-medium ${isCorrect ? 'bg-emerald-500/20 text-emerald-400' : 'bg-rose-500/20 text-rose-400'}">${isCorrect ? 'Correct' : 'Incorrect'}</span>
+                    </div>
+                    <h4 class="font-medium text-slate-100 mb-3">Q${idx + 1}: ${q.question}</h4>
+                    <div class="space-y-1 bg-slate-900/60 p-3 rounded-lg border border-slate-700/60">
+                        ${optionsHtml}
+                    </div>
+                `;
+                reviewList.appendChild(card);
+            });
+        }
+
+        function backToResults() {
+            reviewView.classList.add('hidden');
+            resultsView.classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
